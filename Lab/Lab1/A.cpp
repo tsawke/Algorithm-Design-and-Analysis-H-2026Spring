@@ -33,7 +33,9 @@ inline T read(void){
 
 
 int main(){
-    
+    int T = read();
+    while(T--)
+        printf("%s\n", read() % 6 ? "Alice" : "Bob");
 
     // fprintf(stderr, "Time: %.6lf\n", (double)clock() / CLOCKS_PER_SEC);
     return 0;
