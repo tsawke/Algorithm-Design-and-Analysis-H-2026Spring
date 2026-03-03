@@ -14,8 +14,7 @@ using unll = unsigned long long;
 using uint = unsigned int;
 using ld = long double;
 
-template < typename T = int >
-inline T read(void){
+template < typename T = int > inline T read(void){
     T ret(0);
     short flag(1);
     char c = getchar();
