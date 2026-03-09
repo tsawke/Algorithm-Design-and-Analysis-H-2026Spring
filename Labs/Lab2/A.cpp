@@ -32,9 +32,25 @@ template < typename T = int > inline T read(void){
 
 
 int main(){
-    int T = read();
-    while(T--)
-        printf("%s\n", read() % 6 ? "Alice" : "Bob");
+    int N = read(), M = read();
+    vector < int > cap(M + 10, 0);
+    for(int i = 1; i <= M; ++i)cap[i] = read();
+
+    vector < vector < int > > S(N + 10, vector < int >(M + 10, 0));
+    vector < vector < int > > C(M + 10, vector < int >(N + 10, 0))
+    for(int i = 1; i <= N; ++i)
+        for(int j = 1; j <= M; ++j)
+            S[i][j] = read();
+    for(int i = 1; i <= M; ++i)
+        for(int j = 1; j <= N; ++j)
+            C[i][j] = read();
+    
+    vector < basic_string < int > > cols(N + 10, basic_string < int >(M));
+    for(int i = 1; i <= N; ++i)
+        iota(cols[i].begin(), cols[i].end(), 1),
+        sort(cols[i].begin(), cols[i].end(), [=](const int &a, const int &b)->bool{return S[i][a] > S[i][b];});
+    
+
 
     // fprintf(stderr, "Time: %.6lf\n", (double)clock() / CLOCKS_PER_SEC);
     return 0;
