@@ -1,4 +1,3 @@
-#include <cstdio>
 #define _USE_MATH_DEFINES
 #include <bits/stdc++.h>
 
@@ -31,7 +30,7 @@ template < typename T = int > inline T read(void){
 }
 
 int main(){
-    auto Solve = [](vector < vector < int > > &A, int N)->void{
+    auto Solve = [](vector < vector < int > > &A, int N, int p)->void{
         vector < vector < int > > cands(N + 10, vector < int >(N + 10));
         for(int i = 1; i <= N; ++i)
             iota(next(cands[i].begin()), next(cands[i].begin(), N + 1), 1),
@@ -51,12 +50,17 @@ int main(){
             if(++curp[p] > N)continue;
             int target = cands[p][curp[p]];
             if(!curr[target]){curr[target] = p; continue;}
-            todos.push(max(p, curr[target]));
-            curr[target] = min(p, curr[target]);
+            if(A[curr[target]][target] > A[p][target])
+                todos.push(curr[target]),
+                curr[target] = p;
+            else todos.push(p);
         }
+        vector < int > nxt(N + 10, 0);
+        for(int i = 1; i <= N; ++i)nxt[curr[i]] = i;
 
-        int p = read();
-        
+        printf("%d\n", nxt[p > N ? p - N : p] + (p > N ? 0 : N)), fflush(stdout);
+        while(~(p = read()))
+            printf("%d\n", nxt[p > N ? p - N : p] + (p > N ? 0 : N)), fflush(stdout);
     };
     int T = read();
     while(T--){
@@ -68,14 +72,17 @@ int main(){
         printf("B\n"); fflush(stdout);
         char c = getchar();
         while(c != 'I' && c != 'D')c = getchar();
-        if(c == 'D')
+        if(c == 'I')
             for(int i = 1; i <= N; ++i)
                 for(int j = 1; j <= N; ++j)
                     A[i][j] = -A[i][j];
-        Solve(A, N);
+        int p = read();
+        if(p > N)
+            for(int i = 1; i <= N; ++i)
+                for(int j = 1; j < i; ++j)
+                    swap(A[i][j], A[j][i]);
+        Solve(A, N, p);
     }
-    
-    
 
     // fprintf(stderr, "Time: %.6lf\n", (double)clock() / CLOCKS_PER_SEC);
     return 0;
